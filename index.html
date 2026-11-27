@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>南京本周末（11月28–29日）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+*{box-sizing:border-box}
+:root{
+--bg:#f6f4ef; --surface:#ffffff; --surface2:#fdfcf9; --ink:#1c1e22; --muted:#6b6f76; --line:#e6e1d6;
+--red:#b8321f; --red-soft:#fdf0ec; --teal:#17665a; --teal-soft:#e8f3f0; --amber:#9a6a12; --amber-soft:#fbf3dd;
+--blue:#24507a; --blue-soft:#eaf0f7; --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+:root{ --bg:#141517; --surface:#1e2023; --surface2:#232527; --ink:#f0efe9; --muted:#a6a8ad; --line:#33363a;
+--red:#ff7a61; --red-soft:#2e201c; --teal:#6fd3be; --teal-soft:#1b2f2b; --amber:#e8c26a; --amber-soft:#2e2a1c;
+--blue:#8db4dd; --blue-soft:#1f2a38;}
+}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,-apple-system,sans-serif;line-height:1.55}
+a{color:var(--blue)}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 40px}
+/* header */
+.top{padding:10px 0 4px}
+.kicker{font-size:13px;letter-spacing:.08em;color:var(--red);font-weight:700}
+h1{font-family:"Noto Serif SC",serif;font-size:38px;line-height:1.1;margin:6px 0 8px;font-weight:900;letter-spacing:.01em}
+@media(min-width:700px){h1{font-size:52px}}
+.sub{color:var(--muted);font-size:15px;max-width:640px;margin:0}
+.sub b{color:var(--ink)}
+/* weather */
+.weather{display:grid;grid-template-columns:1fr;gap:12px;margin:18px 0 14px}
+@media(min-width:640px){.weather{grid-template-columns:1fr 1fr}}
+.wcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;display:flex;gap:16px;align-items:flex-start}
+.wicon{font-size:34px;line-height:1;flex:none;width:52px;height:52px;display:grid;place-items:center;border-radius:12px;background:var(--blue-soft)}
+.wcard.sun.wicon{background:var(--amber-soft)}
+.wday{font-weight:900;font-size:17px}
+.wdate{color:var(--muted);font-size:13px;font-weight:500}
+.wcond{font-size:15px;margin-top:2px}
+.wtemp{font-size:22px;font-weight:900;margin-top:2px}
+.wtemp span{font-size:13px;color:var(--muted);font-weight:500}
+.wtip{font-size:13.5px;margin-top:6px;padding:7px 10px;border-radius:8px;background:var(--surface2);border:1px dashed var(--line)}
+.wnote{font-size:12.5px;color:var(--muted);margin:2px 2px 0}
+/* alert */
+.alert{display:flex;gap:10px;background:var(--amber-soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;margin:14px 0 6px}
+.alert b{white-space:nowrap}
+/* filters */
+.filters{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 10px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer;min-height:36px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* day sections */
+.dayhead{display:flex;align-items:baseline;gap:12px;margin:26px 0 4px;flex-wrap:wrap}
+.dayhead h2{font-family:"Noto Serif SC",serif;font-size:28px;margin:0}
+.dayhead.dmeta{color:var(--muted);font-size:14px}
+.dayhead.count{margin-left:auto;font-size:13px;color:var(--muted);background:var(--surface);border:1px solid var(--line);padding:3px 10px;border-radius:999px}
+.cat{margin-top:18px}
+.cat h3{font-size:14px;letter-spacing:.06em;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.cat h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 15px 13px;display:flex;flex-direction:column;gap:7px}
+.card.hot{border-color:var(--red);box-shadow:0 0 0 1px var(--red) inset}
+.badge{align-self:flex-start;font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--red-soft);color:var(--red)}
+.badge.green{background:var(--teal-soft);color:var(--teal)}
+.badge.amber{background:var(--amber-soft);color:var(--amber)}
+.card h4{font-size:16.5px;line-height:1.4;margin:0;font-weight:800}
+.meta{font-size:13.5px;color:var(--muted);display:grid;gap:3px}
+.meta b{color:var(--ink);font-weight:600}
+.meta.row{display:flex;gap:7px}
+.meta.ic{flex:none;width:18px;text-align:center}
+.note{font-size:13.5px;color:var(--ink);background:var(--surface2);border-radius:8px;padding:8px 10px;margin-top:auto}
+.hidden{display:none!important}
+.empty{color:var(--muted);font-size:14px;padding:16px;border:1px dashed var(--line);border-radius:12px;text-align:center}
+/* footer */
+footer{margin-top:36px;border-top:1px solid var(--line);padding-top:18px;font-size:13.5px;color:var(--muted)}
+footer h3{color:var(--ink);font-size:14px;margin:0 0 8px}
+footer ul{margin:0;padding-left:18px;display:grid;gap:6px}
+footer a{word-break:break-all}
+.foot-note{margin-top:14px;line-height:1.7}
+.morehead{margin:38px 0 4px;border-top:2px solid var(--ink);padding-top:22px}
+.morehead h2{font-family:"Noto Serif SC",serif;font-size:30px;margin:0 0 8px;line-height:1.2}
+.morehead p{color:var(--muted);font-size:14.5px;max-width:720px;margin:0}
+.catnote{font-size:13.5px;background:var(--amber-soft);border:1px dashed var(--line);border-radius:10px;padding:9px 12px;margin:0 0 10px}
+.badge.gray{background:var(--surface2);color:var(--muted);border:1px solid var(--line)}
+.parkgrid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:640px){.parkgrid{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.parkgrid{grid-template-columns:1fr 1fr 1fr 1fr}}
+.park{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 15px}
+.park h4{margin:0 0 4px;font-size:16px;font-weight:900}
+.park.area{font-size:12.5px;color:var(--red);font-weight:700}
+.park p{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
+.dl{font-size:13px;font-weight:800;color:var(--red);background:var(--red-soft);border-radius:8px;padding:6px 9px}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="kicker">南京 · 本周末去哪儿</div>
+<h1>南京本周末<br>11月28–29日</h1>
+<p class="sub">今天是 <b>周四 11月26日</b>。这个周末<b>两天都没雨</b>，但周六有一股冷空气：北风加大、夜间低至 <b>2°C</b>，周日转晴回暖到 18°C。演出这边 A-Lin 在青奥连演三天（周六、周日都有场），周日晚上奥体中心体育场还有一场年度音乐盛典；展会这边 <b>11月27–30日南京国际珠宝首饰展</b>在博览中心开幕，可提前免费领票。秋色进入尾声：一批秋季活动在本周末收官——玄武湖菊展、牛首山「东禅寻秋」演到 <b>11月30日</b>，欢乐谷惊奇潮玩节、「遛遛生活」集章到 <b>11月29日</b>最后一天；栖霞山红枫正全盛，但周末限流，要<b>提前 1–3 天预约</b>。上面先挑了最值得去的 <b>19 场</b>，下面还有提前预约、主题小活动和 8 个赏秋公园。</p>
+</header>
+
+<!-- Weather -->
+<section class="weather" aria-label="周末天气">
+<article class="wcard">
+<div class="wicon" aria-hidden="true">🌤️</div>
+<div>
+<div><span class="wday">周六</span> <span class="wdate">11月28日</span></div>
+<div class="wcond">多云 · 西北风较大 · 无降雨</div>
+<div class="wtemp">2–16°C <span>昼夜温差大</span></div>
+<div class="wtip">🧥 <b>不用带伞，要穿厚。</b>白天 16°C 还算舒服，入夜直降到 2°C，晚上看演出或逛夜市要带厚外套；风大，栖霞山、玄武湖这类开阔水面和山上更冷。</div>
+</div>
+</article>
+<article class="wcard sun">
+<div class="wicon" aria-hidden="true">☀️</div>
+<div>
+<div><span class="wday">周日</span> <span class="wdate">11月29日</span></div>
+<div class="wcond">晴 · 微风 · 无降雨</div>
+<div class="wtemp">5–18°C <span>本周末更好的一天</span></div>
+<div class="wtip">✨ <b>户外优先放周日。</b>晴天回暖，赏枫、逛公园、去欢乐谷赶最后一天都适合安排在周日；早晚仍凉，薄羽绒或厚外套别脱手。</div>
+</div>
+</article>
+</section>
+<p class="wnote">天气预报为预报值（来源 weather.com 南京 10 日预报，11月26日查），不同来源略有差异，出行前请再确认一次。</p>
+
+<div class="alert"><b>🎫 购票提醒</b><span>多数演唱会通过<b>大麦</b>购票，A-Lin 南京站为<b>强实名制</b>，人、票、证一致才能入场；周日晚奥体中心体育场的音乐盛典走<b>迈特票</b>。票价与余票以购票平台实时页面为准，本页不标价格。</span></div>
+<div class="alert" style="background:var(--teal-soft)"><b>🍂 收官提醒</b><span>本周末是多个秋季活动的<b>最后一程</b>：玄武湖秋花秋实展 / 菊展、牛首山「东禅寻秋」演到 <b>11月30日</b>；南京欢乐谷惊奇潮玩节、「遛遛生活」金陵遛金地图集章 <b>11月29日结束</b>；南博老茶馆梆子剧折子戏连演到 <b>11月29日</b>。想去的别再拖。</span></div>
+
+<!-- Filters -->
+<nav class="filters" aria-label="按类型筛选">
+<button class="chip" data-filter="all" aria-pressed="true">全部</button>
+<button class="chip" data-filter="concert" aria-pressed="false">🎵 演唱会 / 音乐会</button>
+<button class="chip" data-filter="stage" aria-pressed="false">🎭 话剧 / 脱口秀 / 喜剧</button>
+<button class="chip" data-filter="market" aria-pressed="false">🛍️ 市集 / 户外</button>
+<button class="chip" data-filter="expo" aria-pressed="false">🖼️ 展览 / 漫展</button>
+<button class="chip" data-filter="family" aria-pressed="false">👨‍👩‍👧 亲子活动</button>
+<button class="chip" data-filter="deal" aria-pressed="false">🎁 小礼品 / 羊毛</button>
+<button class="chip" data-filter="fitness" aria-pressed="false">🏃 健身活动</button>
+<button class="chip" data-filter="social" aria-pressed="false">🤝 交友活动</button>
+<button class="chip" data-filter="park" aria-pressed="false">🌳 公园活动</button>
+<button class="chip" data-filter="play" aria-pressed="false">🎢 游乐场</button>
+<button class="chip" data-filter="free" aria-pressed="false">🆓 免票 / 免费</button>
+<button class="chip" data-filter="other" aria-pressed="false">✨ 其他主题</button>
+<button class="chip" data-filter="parkrec" aria-pressed="false">🍁 公园推荐</button>
+<button class="chip" data-filter="signup" aria-pressed="false">📝 提前预约</button>
+</nav>
+
+<!-- SATURDAY -->
+<section class="day" id="sat">
+<div class="dayhead"><h2>周六 · 11月28日</h2><span class="dmeta">多云 · 2–16°C · 风大、入夜冷</span><span class="count">12 场精选</span></div>
+
+<div class="cat" data-cat="concert">
+<h3><span class="dot" style="background:var(--red)"></span>演唱会 / 音乐会</h3>
+<div class="grid">
+<article class="card hot" data-type="concert"><span class="badge">本周末重头戏 · 连演三天</span><h4>黄丽玲 A-Lin「歌·迹 Journey」世界巡回演唱会 — 南京站</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>11月27日–29日</b>（周六、周日均有场）· 约 120 分钟</span></div><div class="row"><span class="ic">📍</span><span>梦之蓝青奥体育公园体育馆 · 浦口区</span></div></div><p class="note">出道二十年巡演，强实名制、人票证一致入场；场馆无寄存处，别带食品和专业摄录设备。</p></article>
+
+<article class="card" data-type="concert"><h4>欧阳娜娜《Playlist 嘉年华》演唱会 — 南京站</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>11月28日 19:00</b></span></div><div class="row"><span class="ic">📍</span><span>南京奥体中心国缘 V9 体育馆</span></div></div><p class="note">十一月末的温暖场：把散落的记忆和音符汇成一份歌单，只此一晚。</p></article>
+
+<article class="card" data-type="concert"><h4>维塔斯 Vitas 20 周年巡演纪念特别版 — 南京站</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>11月28日 19:30</b></span></div><div class="row"><span class="ic">📍</span><span>南京太阳宫剧场</span></div></div><p class="note">「海豚音」本人来了：《歌剧 2》《星星》《鹤之泣》等经典逐一上演，太阳宫体量不大，近距离听高音的机会难得。</p></article>
+
+<article class="card" data-type="concert"><h4>余超颖《一万封情书》2026 巡演 — 南京站</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>11月28日</b> · 约 120 分钟</span></div><div class="row"><span class="ic">📍</span><span>1701 Live House · 雨花台区</span></div></div><p class="note">沉浸式情感场：现场设「情书邮筒」收集观众心事，艺人会抽取并在后续演出中匿名演唱回应。</p></article>
+</div>
+</div>
+
+<div class="cat" data-cat="stage">
+<h3><span class="dot" style="background:var(--teal)"></span>话剧 / 脱口秀 / 喜剧</h3>
+<div class="grid">
+<article class="card" data-type="stage"><h4>沉浸式悬疑音乐剧《THRILL ME》中文驻场版</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>11月27日起驻场</b>，演至 12月31日</span></div><div class="row"><span class="ic">📍</span><span>场馆见豆瓣同城 / 购票页</span></div></div><p class="note">双人悬疑音乐剧中文驻场版，本周末是开演首个周末。</p></article>
+
+<article class="card" data-type="stage"><span class="badge green">11月28日收官</span><h4>《风起金陵》沉浸式喜剧</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>演至 11月28日 21:30</b>（周六末场）</span></div><div class="row"><span class="ic">📍</span><span>场馆见豆瓣同城 / 购票页</span></div></div><p class="note">金陵题材沉浸式喜剧，想看就赶周六这一场，过了就收官了。</p></article>
+
+<article class="card" data-type="stage"><h4>沉浸式情景杂技剧《红旗插上总统府》</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>11月28日 15:00</b>（本轮演至 12月5日）</span></div><div class="row"><span class="ic">📍</span><span>南京人民大会堂</span></div></div><p class="note">下午场杂技剧，带孩子或陪父母都合适，看完正好接晚饭。</p></article>
+</div>
+</div>
+
+<div class="cat" data-cat="expo">
+<h3><span class="dot" style="background:var(--blue)"></span>展览 / 漫展</h3>
+<div class="grid">
+<article class="card hot" data-type="expo"><span class="badge green">可提前免费领票</span><h4>2026 中国（南京）国际珠宝首饰展览会</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>11月27日–30日</b></span></div><div class="row"><span class="ic">📍</span><span>南京国际博览中心 2 号馆</span></div></div><p class="note">500+ 展商；现场有免费权威鉴定、免费首饰清洗，另有 5 元手工活动票（含全天免费鉴定、清洗和螺钿 / 果壳铃手工体验）。领票方式见下方「提前预约」。</p></article>
+
+<article class="card" data-type="expo"><h4>南京 · 星部落动漫嘉年华</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>11月28日–29日</b></span></div><div class="row"><span class="ic">📍</span><span>锦创书城（钟山路店）· 光华路街道友谊河路 1-2 号</span></div></div><p class="note">嘉宾有 B 站 UP 主、摄影师陈忠祥和多位新秀 coser；购票在 bilibili 会员购。</p></article>
+
+<article class="card" data-type="expo"><h4>南京星幻动漫节 2026 · 第 26 届</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>11月28日</b>（仅周六一天）</span></div><div class="row"><span class="ic">📍</span><span>仙林 do re mi 轰趴派对中心 · 栖霞区</span></div></div><p class="note">二次元互动场：王者荣耀 / 第五人格水友赛、汉堡争霸赛、拔河运动会、自由 Live，还有免费麻辣烫分享；首次参加检票可领周边。</p></article>
+
+<article class="card" data-type="expo"><h4>第二届雷达无线电产业大会暨展览会</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>11月27日–29日</b></span></div><div class="row"><span class="ic">📍</span><span>南京国际展览中心（新庄）AB 厅</span></div></div><p class="note">「感知无界 · 智链未来」：一会一展一赛，行业向展会，军工 / 无线电爱好者可以顺路看看；参与方式见本地宝排期页。</p></article>
+</div>
+</div>
+
+<div class="cat" data-cat="family">
+<h3><span class="dot" style="background:var(--teal)"></span>亲子活动</h3>
+<div class="grid">
+<article class="card" data-type="family"><h4>儿童剧《小鱼大河》</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>11月28日 10:30</b>（仅一场）</span></div><div class="row"><span class="ic">📍</span><span>江南剧院</span></div></div><p class="note">改编自汤汤同名童话，「剧—偶—声」的舞台呈现，讲小鱼绝境求生；不只是给孩子看的童话，大人也能看进去。上午场，看完正好吃午饭。</p></article>
+</div>
+</div>
+</section>
+
+<!-- SUNDAY -->
+<section class="day" id="sun">
+<div class="dayhead"><h2>周日 · 11月29日</h2><span class="dmeta">晴 · 5–18°C · 户外优先这天</span><span class="count">7 场精选</span></div>
+
+<div class="cat" data-cat="concert">
+<h3><span class="dot" style="background:var(--red)"></span>演唱会 / 音乐会</h3>
+<div class="grid">
+<article class="card hot" data-type="concert"><span class="badge">周日大场 · 体育场</span><h4>古井贡酒 · 年份原浆年度音乐盛典 — 南京站</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>11月29日 19:00–21:30</b></span></div><div class="row"><span class="ic">📍</span><span>南京奥体中心体育场</span></div></div><p class="note">户外体育场大场，购票走迈特票；嘉宾阵容和曲目官方尚未公布，以平台页面为准。夜里冷，带厚外套。</p></article>
+
+<article class="card" data-type="concert"><h4>黄丽玲 A-Lin「歌·迹 Journey」— 南京站 · 周日场</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>11月29日</b>（连演第三天）</span></div><div class="row"><span class="ic">📍</span><span>梦之蓝青奥体育公园体育馆 · 浦口区</span></div></div><p class="note">周六没抢到票的看周日场；强实名制入场，证件别带错。</p></article>
+</div>
+</div>
+
+<div class="cat" data-cat="stage">
+<h3><span class="dot" style="background:var(--teal)"></span>话剧 / 脱口秀 / 喜剧</h3>
+<div class="grid">
+<article class="card" data-type="stage"><span class="badge green">本轮演至 11月29日</span><h4>新街口精品脱口秀</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>11月29日 19:30 场</b>（本轮排期至 11月29日）</span></div><div class="row"><span class="ic">📍</span><span>无名喜剧空间 · 艾尚天地店 · 中山路 100 号 A 座 301</span></div></div><p class="note">本周有线上卡司空降，市中心、散场吃喝都方便；另有盲盒秀 &amp; 开放麦轮排期到 12月3日。</p></article>
+
+<article class="card" data-type="stage"><h4>《谋杀预告》沉浸式悬疑喜剧</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>驻场演出中</b>，演至 12月31日</span></div><div class="row"><span class="ic">📍</span><span>场馆见豆瓣同城 / 购票页</span></div></div><p class="note">英式推理 + 法式心理悬疑 + 互动叙事，爆笑反转、全员恶人，适合和朋友组队去。</p></article>
+</div>
+</div>
+
+<div class="cat" data-cat="expo">
+<h3><span class="dot" style="background:var(--blue)"></span>展览 / 文化</h3>
+<div class="grid">
+<article class="card" data-type="expo"><span class="badge green">免费 · 11月29日最后一天</span><h4>江苏省梆子剧院折子戏 · 南博老茶馆</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>11月24日–29日 每日 14:00–16:00</b>（周日收官）</span></div><div class="row"><span class="ic">📍</span><span>南京博物院 · 老茶馆</span></div></div><p class="note">《穆桂英挂帅》《岳母刺字》《三岔口》《芦花荡》等折子戏连演六日。老茶馆是开放式演出：可驻足免费欣赏，也可点茶入席，座位随到随坐、坐满为止；进南博本身要先预约（见下方）。</p></article>
+
+<article class="card" data-type="expo"><h4>「邵帆：物性」展览</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>2026年11月7日–2027年4月11日</b>（周一闭馆）</span></div><div class="row"><span class="ic">📍</span><span>南京金鹰美术馆</span></div></div><p class="note">艺术家对传统器物与绘画语言的当代重构，木质雕塑 + 水墨作品；实名购票、扫码入场，14 周岁以下需监护人陪同。不赶时间，周末顺路看即可。</p></article>
+</div>
+</div>
+
+<div class="cat" data-cat="family">
+<h3><span class="dot" style="background:var(--teal)"></span>亲子活动</h3>
+<div class="grid">
+<article class="card" data-type="family"><h4>沉浸亲子魔术秀《魔术科学秀》</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>11月29日 14:00 起</b></span></div><div class="row"><span class="ic">📍</span><span>大华大戏院 · 群剧场（中山南路 67 号）</span></div></div><p class="note">魔法 + 物理实验的互动亲子秀，「见证奇迹」主题，周日下午带娃正合适。</p></article>
+</div>
+</div>
+</section>
+
+<!-- SIGNUP: ADVANCE BOOKING -->
+<section class="day extra" id="signup">
+<div class="morehead"><h2>本周要提前预约 · 免费活动与下周预告</h2><p>今天是周四 11月26日。这个周末最要紧的一件预约是<b>栖霞山</b>：红枫节期间实名预约、周末限流，要提前 1–3 天约，今天、明天就该动手。南博周末票已经放出，余票先到先得。最后一组是 12 月初的安排，为后面的周末先做准备。</p></div>
+
+<div class="cat" data-cat="signup">
+<h3><span class="dot" style="background:var(--red)"></span>⏰ 出发前先约好</h3>
+<div class="grid">
+<article class="card hot" data-type="signup"><span class="badge">红枫全盛 · 周末限流</span><h4>栖霞山红枫节 · 实名预约入园</h4><div class="dl">⏰ 提前 1–3 天预约：去周六的，最晚周五前约好</div><div class="meta"><div class="row"><span class="ic">🕐</span><span>红枫节 <b>10月中旬–12月上旬</b>，7:00–17:30；最佳观赏期 11月中旬–12月上旬</span></div><div class="row"><span class="ic">📍</span><span>栖霞山风景名胜区（栖霞区），西门近栖霞古寺与主赏枫区</span></div><div class="row"><span class="ic">📝</span><span>景区官方微信公众号实名预约；全价票 80 元，学生 / 60–69 岁老人优惠票 40 元（票价据同程攻略引景区公告，以官方为准）</span></div></div><p class="note">11月下旬若遇降温，红叶会加速脱落——这个周末正赶上全盛的尾巴。周末人流大，建议开园就进、先上山再步行下山；自驾车停外围停车场换接驳车。来源：同程旅行栖霞山攻略（引景区 2026 红枫节公告）。</p></article>
+<article class="card" data-type="signup"><span class="badge green">免费 · 每日放票</span><h4>南京博物院预约（常设 ＋ 老茶馆梆子剧）</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span>周二–周日 9:00–17:00，16:00 停检票；周一闭馆（法定节假日除外）</span></div><div class="row"><span class="ic">📍</span><span>中山东路 321 号</span></div><div class="row"><span class="ic">📝</span><span><b>每日 18:00 放票，可提前 7 日（不含当日）</b>，官方微信小程序「南京博物院」实名预约；咨询 025-84807923</span></div></div><p class="note">11月28–29日的票已在 11月21–22日 18:00 放出，余票待确认，手快有手慢无；今天（11月26日）18:00 放的是 12月3日的票。上午 9:00–13:00 / 下午 12:00–16:00 两个时段，错过时段谢绝入馆。老茶馆梆子剧折子戏演到 11月29日，进馆后免费驻足看（见周日卡片）。来源：南京博物院官网；南博官方微博。</p></article>
+<article class="card" data-type="signup"><span class="badge green">免费领票</span><h4>2026 中国（南京）国际珠宝首饰展览会 · 提前注册领票</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>11月27日–30日</b></span></div><div class="row"><span class="ic">📍</span><span>南京国际博览中心 2 号馆</span></div><div class="row"><span class="ic">📝</span><span>扫码提前注册 / 免费领票；截止时间待确认（原文未写）</span></div></div><p class="note">就是上方周六卡片那场：500+ 展商，现场免费权威鉴定、免费首饰清洗；活动网另有 5 元手工活动票，含全天免费鉴定、清洗及手工体验。来源：江苏经济报展会预告；南京本地宝；活动网。</p></article>
+<article class="card" data-type="signup"><span class="badge green">免费 · 提前预约</span><h4>南京市博物馆（朝天宫）《衣冠南渡》特展 ＋ 博物南京场馆群</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span>特展 <b>2026年8月28日–2027年1月4日</b>；场馆白天 9:00–18:00（17:00 停售检票）</span></div><div class="row"><span class="ic">📍</span><span>秦淮区朝天宫 4 号，电话 025-84466460</span></div><div class="row"><span class="ic">📝</span><span>「博物南京」微信公众号预约 / 领票</span></div></div><p class="note"><b>注意：特展本身标注免费，但入馆需购票，18 岁以下免费</b>，不要理解为成人全免费。来源：新浪财经（博物南京）；icity 门票规则。</p></article>
+<article class="card" data-type="signup"><span class="badge green">免费 · 提前预约</span><h4>中山陵陵寝预约</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span>陵寝开放 8:30–17:00；周一闭馆维护（法定节假日除外）</span></div><div class="row"><span class="ic">📍</span><span>紫金山南麓</span></div><div class="row"><span class="ic">📝</span><span><b>提前 7 天放票</b>（放票时刻多家攻略称 16:00，非官网原文，待确认）；微信小程序「钟山风景区」/ 公众号「南京钟山风景区」，也可美团 APP，实名预约</span></div></div><p class="note">和明孝陵石象路可以连着走（见公园推荐）。同一身份证当天仅可预约一次（攻略说法，待确认）。来源：chinapass 预约指南。</p></article>
+</div>
+</div>
+
+<div class="cat" data-cat="signup">
+<h3><span class="dot" style="background:var(--blue)"></span>🗓️ 为后面的周末准备 · 12月初</h3>
+<div class="grid">
+<article class="card" data-type="signup"><span class="badge amber">12月13日重新开放</span><h4>侵华日军南京大屠杀遇难同胞纪念馆 · 仍在闭馆</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>2026年11月9日–12月13日闭馆</b>，本周末无法预约</span></div><div class="row"><span class="ic">📍</span><span>水西门大街 418 号，咨询 025-86612230</span></div><div class="row"><span class="ic">📝</span><span>重新开放后按正常规则：提前 1–7 天在官方微信公众号实名预约（唯一渠道），每日 8:00 放票；每人每月仅可预约 1 次</span></div></div><p class="note">12月13日是国家公祭日，当天安排以官方通告为准，待确认。正常开放时间 8:30–17:30（16:30 停入馆），周一闭馆。来源：纪念馆官网参观指南；凤凰网闭馆消息。</p></article>
+<article class="card" data-type="signup"><span class="badge green">免费大巴可约</span><h4>南京美业博览会（12月）免费大巴专线预约</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>12月1日–3日</b></span></div><div class="row"><span class="ic">📍</span><span>南京国际展览中心（龙蟠路 88 号）</span></div><div class="row"><span class="ic">📝</span><span>免费大巴专线已开通预约，座位有限，先报先定</span></div></div><p class="note">展会本身是否免费领票待确认。来源：聚展。</p></article>
+<article class="card" data-type="signup"><span class="badge gray">报名方式待确认</span><h4>首届南京人才周 · 青年科学家论坛</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>12月2日–3日</b></span></div><div class="row"><span class="ic">📍</span><span>江北新区扬子江国际会议中心</span></div><div class="row"><span class="ic">📝</span><span>报名方式尚未公布，待确认</span></div></div><p class="note">来源：网易。</p></article>
+<article class="card" data-type="signup"><span class="badge green">下下个周末</span><h4>2026 具身智能机器人大会 — 南京站</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>12月5日–6日</b></span></div><div class="row"><span class="ic">📍</span><span>玄武区（场馆见活动页）</span></div><div class="row"><span class="ic">📝</span><span>报名方式见活动网 / 豆瓣活动页</span></div></div><p class="note">想看机器人实物的可以先把日子记下。来源：活动网展览列表。</p></article>
+<article class="card" data-type="signup"><span class="badge green">已开票</span><h4>2026 南京音乐剧节 ·「新·国风」音乐剧《锦衣卫之刀与花》</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>12月4日–6日</b></span></div><div class="row"><span class="ic">📍</span><span>场馆见豆瓣同城 / 购票页</span></div><div class="row"><span class="ic">📝</span><span>购票渠道见豆瓣同城购票直通车</span></div></div><p class="note">再往后：江苏大剧院原创民族舞剧《红楼梦》12月18日–27日，也是可以提前订票的。来源：豆瓣同城。</p></article>
+</div>
+</div>
+</section>
+
+<!-- MORE: THEMED SMALL ACTIVITIES -->
+<section class="day extra" id="more">
+<div class="morehead"><h2>更多小活动 · 按主题找</h2><p>赏枫市集、亲子乐园、打卡集章、免费运动、读书会社交、公园赏秋——很多是顺路就能参加的。这个周末的关键词是「收官」：好几项进行了一个多月的活动都在 11月29–30日结束。</p></div>
+
+<div class="cat" data-cat="market">
+<h3><span class="dot" style="background:var(--amber)"></span>市集 / 户外</h3>
+<div class="grid">
+<article class="card" data-type="market"><h4>栖霞山「江山入戏」赏枫市集</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>红枫节期间常态化</b>（10月18日–12月中下旬）</span></div><div class="row"><span class="ic">📍</span><span>栖霞山风景名胜区（栖霞区）</span></div></div><p class="note">赏枫市集 + 国风实景演艺（明镜湖《栖霞飞天 · 明镜照红》等）常态化演出，古董打字机展至 12月24日。入园要提前预约，见上方「提前预约」。来源：栖霞区政府官网；凤凰网。</p></article>
+<article class="card" data-type="market"><span class="badge green">11月29日最后一天</span><h4>「遛遛生活 · 南京站」金陵遛金地图打卡集章</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>10月30日–11月29日</b></span></div><div class="row"><span class="ic">📍</span><span>金陵 STYLE 浪漫中心及全城活动点位 / 小店</span></div></div><p class="note">在活动点位和小店领取地图、打卡集章，主办方称有「小礼物」鼓励线下打卡；这个周末是集章的最后两天。来源：搜狐。</p></article>
+</div>
+</div>
+
+<div class="cat" data-cat="family">
+<h3><span class="dot" style="background:var(--teal)"></span>亲子活动</h3>
+<div class="grid">
+<article class="card" data-type="family"><span class="badge green">11月29日最后一天</span><h4>南京欢乐谷 惊奇潮玩节</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>9月12日–11月29日</b>；11月2日–29日 10:00–21:00</span></div><div class="row"><span class="ic">📍</span><span>栖霞区 · 南京欢乐谷</span></div></div><p class="note">300+ NPC、六大惊奇屋、七大沉浸惊奇域；周日晴天，正好赶最后一日。注意：上一期的秋假儿童免票已于 11月22日结束，本周末按正常票规。来源：去哪儿；携程。</p></article>
+<article class="card" data-type="family"><span class="badge gray">场次待确认</span><h4>红山森林动物园「一日饲养员体验」</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span>「遛遛生活」期间，<b>具体场次时间待确认</b></span></div><div class="row"><span class="ic">📍</span><span>红山森林动物园</span></div></div><p class="note">在饲养员指导下进入动物生活场景，需经小红书平台报名；「遛遛生活」整体到 11月29日结束，想体验的先去平台确认本周末场次。来源：搜狐 / 扬子晚报。</p></article>
+</div>
+</div>
+
+<div class="cat" data-cat="deal">
+<h3><span class="dot" style="background:var(--amber)"></span>小礼品 / 羊毛活动</h3>
+<div class="grid">
+<article class="card" data-type="deal"><span class="badge green">免费鉴定 / 清洗</span><h4>南京国际珠宝首饰展 · 免费鉴定与首饰清洗</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>11月27日–30日</b></span></div><div class="row"><span class="ic">📍</span><span>南京国际博览中心 2 号馆</span></div></div><p class="note">开展期间现场免费权威鉴定、免费首饰清洗；另有 5 元手工活动票，含全天免费鉴定、清洗及螺钿 / 果壳铃手工体验。家里有首饰要鉴定清洗的，顺路薅一下。来源：活动网；江苏经济报。</p></article>
+<article class="card" data-type="deal"><span class="badge green">免费周边</span><h4>星幻动漫节 · 首次参加检票领周边</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>11月28日</b></span></div><div class="row"><span class="ic">📍</span><span>仙林 do re mi 轰趴派对中心</span></div></div><p class="note">首次参加者检票可获周边一份，现场还有免费麻辣烫分享（见周六漫展卡片）。来源：活动网。</p></article>
+<article class="card" data-type="deal"><h4>「遛遛生活」打卡集章小礼物</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>10月30日–11月29日</b>（本周末结束）</span></div><div class="row"><span class="ic">📍</span><span>金陵 STYLE 浪漫中心及全城活动点位 / 小店</span></div></div><p class="note">领地图、打卡集章，主办方称有「小礼物」鼓励线下打卡。来源：搜狐。</p></article>
+</div>
+</div>
+
+<div class="cat" data-cat="fitness">
+<h3><span class="dot" style="background:var(--teal)"></span>健身活动</h3>
+<p class="catnote">这一类<b>没有找到明确标注 11月28–29日的专项赛事或免费体验活动</b>（南京马拉松已在 11月22日跑完）。下面是常态可走的户外线路，配上这个周末的晴好天气正合适。</p>
+<div class="grid">
+<article class="card" data-type="fitness"><h4>老山精品徒步线路（常态）</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span>无固定活动日期，常态可走</span></div><div class="row"><span class="ic">📍</span><span>老山国家森林公园（浦口）</span></div></div><p class="note">江北新区发布的 5 条徒步线路：珍七路森林步道、湖山不老径、吴家大洼森林步道等，登高远眺长江。周日晴天最适合去。来源：南京市农业农村局。</p></article>
+<article class="card" data-type="fitness"><h4>栖霞山登山赏枫（常态）</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span>红枫节期间 7:00–17:30</span></div><div class="row"><span class="ic">📍</span><span>栖霞山风景名胜区</span></div></div><p class="note">全程步行约 6–8 公里、台阶较多，体力强度中等偏上；从西门进、先坐接驳车上山再步行下山更省力。入园需提前预约。来源：同程旅行栖霞山攻略。</p></article>
+</div>
+</div>
+
+<div class="cat" data-cat="social">
+<h3><span class="dot" style="background:var(--red)"></span>交友活动</h3>
+<p class="catnote">这一类<b>没有找到明确标注 11月28–29日的单身交友专场</b>。下面是每周固定举办、恰好覆盖这个周末的读书会和社交活动。</p>
+<div class="grid">
+<article class="card" data-type="social"><h4>嗨翻 · 山野读书会</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>每周六、日 14:00–17:00</b>（2026年10月24日–2027年1月17日），含 11月28日–29日</span></div><div class="row"><span class="ic">📍</span><span>南京夫子庙</span></div></div><p class="note">带一本书去徒步，与自然同频呼吸。来源：豆瓣同城。</p></article>
+<article class="card" data-type="social"><h4>进化论 · 裸心饭局</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>每周六、日、三 19:00–21:30</b>，含 11月28日–29日</span></div><div class="row"><span class="ic">📍</span><span>南京德基广场</span></div></div><p class="note">认识不同行业的新伙伴，共进晚餐交流。来源：豆瓣同城。</p></article>
+<article class="card" data-type="social"><h4>进化论 · 高质量社交（职场人 / 创业者成长社交）</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>每周六、日、三 14:00–17:00</b>，含 11月28日–29日</span></div><div class="row"><span class="ic">📍</span><span>南京德基广场</span></div></div><p class="note">创业者聚会、拓展人脉、链接资源。来源：豆瓣同城。</p></article>
+</div>
+</div>
+
+<div class="cat" data-cat="park">
+<h3><span class="dot" style="background:var(--amber)"></span>公园活动</h3>
+<div class="grid">
+<article class="card" data-type="park"><span class="badge green">公园免费开放 · 11月30日结束</span><h4>玄武湖 秋花秋实展 ＋ 金秋菊展</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>9月29日–11月30日</b>；菊展 10月24日开幕</span></div><div class="row"><span class="ic">📍</span><span>玄武湖公园 · 梁洲金陵盆景园</span></div></div><p class="note">400 多个品种、千余盆精品菊，十大名菊齐亮，另有向日葵花展、盆景赏石书画摄影联展；梁洲银杏大道同期变黄。本周末是菊展的最后一个周末。来源：南京市文旅局；南京本地宝。</p></article>
+<article class="card" data-type="park"><h4>栖霞山「江山入戏」红枫系列活动</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>10月18日–12月中下旬</b>；11月中旬–12月上旬为最佳赏枫期</span></div><div class="row"><span class="ic">📍</span><span>栖霞山风景名胜区（栖霞区）</span></div></div><p class="note">国风实景演艺常态化演出、赏枫市集常态化、古董打字机展至 12月24日。红枫全盛的尾巴，入园先预约。来源：栖霞区政府官网；凤凰网；同程旅行。</p></article>
+<article class="card" data-type="park"><h4>中山植物园 · 红枫岗接力</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span>秋季花展 <b>10月23日–11月中下旬</b>；红枫岗 11月下旬起进入观赏期</span></div><div class="row"><span class="ic">📍</span><span>中山植物园南园（玄武区）</span></div></div><p class="note">月牙堤乌桕的最佳观赏期已近尾声，红枫岗接棒；人流相对明孝陵少，适合慢慢逛。来源：新华网江苏；现代快报。</p></article>
+<article class="card" data-type="park"><span class="badge green">活动免费 · 门票自理 · 11月30日结束</span><h4>牛首山「东禅寻秋」沉浸式主题文化活动</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>10月11日–11月30日 每周六、日</b> 10:30–11:30、13:00–14:00</span></div><div class="row"><span class="ic">📍</span><span>牛首山文化旅游区（江宁区），东入口白云泉集合</span></div></div><p class="note">2.5 公里山林古道、8 个剧情点位、8 位 NPC 寻珠互动，免费参与（门票自理），先到先得；本周末是最后两场。来源：凤凰网；新浪财经；香港商报。</p></article>
+</div>
+</div>
+
+<div class="cat" data-cat="play">
+<h3><span class="dot" style="background:var(--blue)"></span>游乐场活动</h3>
+<div class="grid">
+<article class="card" data-type="play"><span class="badge green">11月29日最后一天</span><h4>南京欢乐谷 惊奇潮玩节</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>9月12日–11月29日</b>；11月2日–29日 10:00–21:00</span></div><div class="row"><span class="ic">📍</span><span>栖霞区 · 南京欢乐谷</span></div></div><p class="note">六大盲盒式惊奇屋、七大沉浸惊奇域、八大潮玩主题幻剧、300+ NPC、两大玩梗街区；周日最后一天，晴天去正好。来源：去哪儿；携程。</p></article>
+<article class="card" data-type="play"><span class="badge gray">无本周末专项活动</span><h4>银杏湖乐园</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span>常态开放，周末 9:00–17:30</span></div><div class="row"><span class="ic">📍</span><span>江宁区谷里街道银杏湖大道 520 号</span></div></div><p class="note">未查到 11月28–29日专项活动；园区含游乐、水世界、生态园，铭珠彩湖粉黛是秋日打卡点。来源：携程攻略；江宁区政府官网。</p></article>
+<article class="card" data-type="play"><span class="badge gray">无本周末专项活动</span><h4>弘阳欢乐世界</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span>常态开放，10:00–17:00（工作日）</span></div><div class="row"><span class="ic">📍</span><span>浦口区大桥北路 48 号</span></div></div><p class="note">未查到 11月28–29日专项活动；室内主题乐园 ＋ 室外嘉年华，八大主题园区。来源：南京本地宝。</p></article>
+</div>
+</div>
+
+<div class="cat" data-cat="free">
+<h3><span class="dot" style="background:var(--teal)"></span>免票 / 免费活动</h3>
+<div class="grid">
+<article class="card" data-type="free"><span class="badge green">免费 · 11月29日最后一天</span><h4>南博老茶馆 梆子剧折子戏（免费驻足欣赏）</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>11月24日–29日 每日 14:00–16:00</b></span></div><div class="row"><span class="ic">📍</span><span>南京博物院 · 老茶馆</span></div></div><p class="note">开放式演出，可驻足免费欣赏，也可点茶入席；进馆需提前预约南博门票（免费，见「提前预约」）。来源：南京博物院官方微博。</p></article>
+<article class="card" data-type="free"><span class="badge green">常态免费</span><h4>玄武湖公园 免费赏秋（菊展至 11月30日）</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span>公园免费开放；菊展 <b>至 11月30日</b></span></div><div class="row"><span class="ic">📍</span><span>玄武湖公园 · 梁洲</span></div></div><p class="note">环湖免费，梁洲菊展 + 银杏大道，傍晚在湖边看紫金山落日。来源：南京市文旅局。</p></article>
+<article class="card" data-type="free"><span class="badge green">常态免费</span><h4>清凉山银杏谷 免费赏秋</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span>常态免费，6:00–18:00</span></div><div class="row"><span class="ic">📍</span><span>鼓楼区 · 清凉山公园银杏谷</span></div></div><p class="note">城内规模最大的银杏林，300 多株银杏，最佳观赏期 11 月中旬–12 月上旬，正当季。来源：腾讯新闻；扬子晚报。</p></article>
+<article class="card" data-type="free"><span class="badge green">免费展</span><h4>南京市博物馆《衣冠南渡——从西晋到东晋》免费展</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>2026年8月28日–2027年1月4日</b></span></div><div class="row"><span class="ic">📍</span><span>南京市博物馆（朝天宫）</span></div></div><p class="note">特展免费，但入馆需购票、18 岁以下免费（见「提前预约」卡片）。来源：新浪财经。</p></article>
+</div>
+</div>
+
+<div class="cat" data-cat="other">
+<h3><span class="dot" style="background:var(--red)"></span>其他主题活动</h3>
+<div class="grid">
+<article class="card" data-type="other"><h4>玄武湖精品互动戏剧《无人生还》</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>驻场演出中</b>，演至 12月31日</span></div><div class="row"><span class="ic">📍</span><span>玄武湖景区内（场馆见购票页）</span></div></div><p class="note">百老汇经典悬疑的互动戏剧版，白天逛玄武湖、晚上看戏可以连成一条线。来源：豆瓣同城。</p></article>
+<article class="card" data-type="other"><h4>新街口脱口秀驻场：大笑喜剧 / 一支麦</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span>大笑喜剧 <b>周一至周日均有场</b>，排期至 12月31日；一支麦每日爆笑脱口秀排期至 2027年1月3日</span></div><div class="row"><span class="ic">📍</span><span>大笑脱口秀新街口店（汉中路 89 号金鹰国际购物中心）等</span></div></div><p class="note">本土喜剧团体驻场，临时起意想看脱口秀，周末晚上基本都有场。来源：豆瓣同城。</p></article>
+<article class="card" data-type="other"><h4>爆笑悬疑喜剧《神机庙算》</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>驻场演出中</b>，演至 12月31日</span></div><div class="row"><span class="ic">📍</span><span>场馆见豆瓣同城 / 购票页</span></div></div><p class="note">高口碑悬疑喜剧：致命博弈 + 智斗骗局，笑点和反转都有。来源：豆瓣同城。</p></article>
+<article class="card" data-type="other"><h4>南京 · 舰长社 碧蓝航线同人 ONLY</h4><div class="meta"><div class="row"><span class="ic">🕐</span><span><b>11月28日</b> · 约 480 分钟</span></div><div class="row"><span class="ic">📍</span><span>江宁区 · 大塘金香草谷</span></div></div><p class="note">碧蓝航线同人专场：原创同人摊位、多组打卡场景、茶师互动，凭电子票入场，无需预约。来源：活动网。</p></article>
+</div>
+</div>
+</section>
+
+<!-- PARKS: AUTUMN RECOMMENDATIONS -->
+<section class="day extra" id="parks">
+<div class="morehead"><h2>南京秋天值得去的公园 · 8 个</h2><p>11月下旬是赏秋的最后高峰：红枫全盛、银杏正黄。这个周末两天无雨，周六风大偏冷、周日晴暖，公园尽量放周日；栖霞山记得提前预约。</p></div>
+<div class="cat" data-cat="parkrec">
+<div class="parkgrid">
+<article class="park card" data-type="parkrec"><span class="area">栖霞区</span><h4>栖霞山风景名胜区</h4><p>中国四大赏枫胜地之一，红枫正全盛（最佳观赏期至 12 月上旬）；红枫节实名预约、周末限流，提前 1–3 天约，早进园避人流。</p></article>
+<article class="park card" data-type="parkrec"><span class="area">玄武区 · 钟山风景区</span><h4>明孝陵 · 石象路</h4><p>「南京最美 600 米」，乌桕由黄转红、与石兽石板路同框，清晨 7–9 点人少光好；可与中山陵预约连游。</p></article>
+<article class="park card" data-type="parkrec"><span class="area">玄武区</span><h4>玄武湖公园</h4><p>免费环湖赏秋，梁洲菊展演到 11月30日——最后一个周末；银杏大道正黄，傍晚看紫金山落日。</p></article>
+<article class="park card" data-type="parkrec"><span class="area">玄武区</span><h4>南京中山植物园</h4><p>月牙堤乌桕近尾声，红枫岗 11 月下旬接力变红，人流相对明孝陵少，适合慢慢逛。</p></article>
+<article class="park card" data-type="parkrec"><span class="area">鼓楼区</span><h4>清凉山公园 · 银杏谷</h4><p>城内规模最大银杏林，300 多株银杏，免费，最佳观赏期 11 月中旬–12 月上旬，正当季。</p></article>
+<article class="park card" data-type="parkrec"><span class="area">江宁区</span><h4>牛首山文化旅游区</h4><p>佛顶宫白墙衬银杏红枫，隐龙湖落羽杉渐成焦糖色；「东禅寻秋」免费互动只剩本周末两场（至 11月30日）。</p></article>
+<article class="park card" data-type="parkrec"><span class="area">建邺区</span><h4>莫愁湖公园</h4><p>湖畔红叶观赏期 11 月中旬–12 月中旬，闹中取静的湖景赏秋地（本周末未查到专项活动）。</p></article>
+<article class="park card" data-type="parkrec"><span class="area">浦口区</span><h4>南京老山国家森林公园</h4><p>江北「绿肺」，5 条精品徒步线路，登高远眺长江与城市风光，周日晴天去最舒服。</p></article>
+</div>
+</div>
+</section>
+
+<div class="empty hidden" id="empty">这个分类下暂时没有活动，看看其他分类吧。</div>
+
+<footer>
+<h3>数据来源与说明</h3>
+<ul>
+<li>南京 10 日天气预报（weather.com）：<a href="https://weather.com/cn/city/nanjing/tenday" target="_blank" rel="noopener">weather.com/cn/city/nanjing/tenday</a></li>
+<li>活动网 · 南京音乐会 / 演唱会（A-Lin、维塔斯、余超颖等）：<a href="https://huodong.com/event/nanjing/concert" target="_blank" rel="noopener">huodong.com/event/nanjing/concert</a></li>
+<li>活动网 · 南京展览（珠宝展手工票、星幻动漫节、碧蓝航线 ONLY、机器人大会）：<a href="https://huodong.com/event/nanjing/exhibition" target="_blank" rel="noopener">huodong.com/event/nanjing/exhibition</a></li>
+<li>南京本地宝 · 2026 南京演唱会安排时间表（A-Lin、欧阳娜娜）：<a href="https://m.nj.bendibao.com/xiuxian/110883.shtm" target="_blank" rel="noopener">m.nj.bendibao.com</a></li>
+<li>江苏苏讯网 · 又一波演唱会定档南京（欧阳娜娜、A-Lin 场馆）：<a href="https://www.025ct.com/yulezixun/690292.html" target="_blank" rel="noopener">025ct.com</a></li>
+<li>GigMoments · 欧阳娜娜《Playlist 嘉年华》（11月28日 19:00 · 国缘 V9 体育馆）：<a href="https://www.gigmoments.com/home/concerts/694" target="_blank" rel="noopener">gigmoments.com</a></li>
+<li>大河票务 · 维塔斯南京站（11月28日 19:30 · 太阳宫剧场）：<a href="https://www.dahepiao.com/news1/yanchu/20261124552122.html" target="_blank" rel="noopener">dahepiao.com</a></li>
+<li>大河票务 · 儿童剧《小鱼大河》（11月28日 10:30 · 江南剧院）：<a href="https://www.dahepiao.com/yanchupiaowu1/etj/20261123552063.html" target="_blank" rel="noopener">dahepiao.com</a></li>
+<li>微博 · 古井贡酒年度音乐盛典南京站（11月29日 · 奥体中心体育场 · 迈特票）：<a href="https://weibo.com/ttarticle/x/m/geoshow/id/2309405367704004984857?domain=music&utm_source=music" target="_blank" rel="noopener">weibo.com</a></li>
+<li>南京博物院官方微博 · 江苏省梆子剧院折子戏（11月24–29日 · 老茶馆 · 免费驻足）：<a href="https://weibo.com/2/detail/5368783416068864?utm_source=travel" target="_blank" rel="noopener">weibo.com</a></li>
+<li>南京本地宝 · 星部落动漫嘉年华（11月28–29日 · 锦创书城）：<a href="http://nj.bendibao.com/xiuxian/2026112/183935.shtm" target="_blank" rel="noopener">nj.bendibao.com</a></li>
+<li>南京本地宝 · 11月南京国际展览中心展会排期（雷达无线电产业展 11月27–29日）：<a href="http://nj.bendibao.com/xiuxian/2026115/184015.shtm" target="_blank" rel="noopener">nj.bendibao.com</a></li>
+<li>豆瓣南京同城（THRILL ME、风起金陵、无名喜剧、谋杀预告、无人生还、神机庙算、魔术科学秀、锦衣卫之刀与花、舞剧红楼梦及周期社交活动）：<a href="https://www.douban.com/location/nanjing/events/weekend-drama" target="_blank" rel="noopener">douban.com/location/nanjing</a> · <a href="https://www.douban.com/location/nanjing/events/week-2201" target="_blank" rel="noopener">脱口秀</a> · <a href="https://www.douban.com/location/nanjing/events/week-exhibition" target="_blank" rel="noopener">展览</a></li>
+<li>同程旅行 · 栖霞山赏枫攻略（红枫节预约、票价、开放时间，引景区公告）：<a href="https://m.ly.com/trip/detail/6049456" target="_blank" rel="noopener">m.ly.com</a></li>
+<li>南京市文旅局 · 玄武湖菊展：<a href="http://wlj.nanjing.gov.cn//whyw/202610/t20261027_6026221.html" target="_blank" rel="noopener">wlj.nanjing.gov.cn</a></li>
+<li>栖霞区政府 · 栖霞山红枫活动：<a href="http://www.njqxq.gov.cn/qxzx/zwyw/202610/t20261019_6021444.html" target="_blank" rel="noopener">njqxq.gov.cn</a></li>
+<li>凤凰网 · 栖霞山赏枫期 / 牛首山东禅寻秋：<a href="https://feng.ifeng.com/c/8xMzBEJb9Uo" target="_blank" rel="noopener">feng.ifeng.com</a> · <a href="https://feng.ifeng.com/c/8xPHp2vvhe9" target="_blank" rel="noopener">东禅寻秋</a></li>
+<li>新华网江苏 · 中山植物园秋季花展：<a href="http://js.news.cn/20261023/c5e01274042f46618af09c11059c214f/c.html" target="_blank" rel="noopener">js.news.cn</a></li>
+<li>搜狐 · 遛遛生活南京站（打卡集章 / 红山一日饲养员）：<a href="https://roll.sohu.com/a/1094334978_120388781" target="_blank" rel="noopener">roll.sohu.com</a></li>
+<li>南京博物院官网参观须知（每日 18:00 放票）：<a href="https://www.njmuseum.com/zh/visitIndex" target="_blank" rel="noopener">njmuseum.com</a></li>
+<li>新浪财经 · 博物南京场馆开放（朝天宫《衣冠南渡》等）：<a href="https://finance.sina.com.cn/wm/2026-11-10/doc-iniyfuza9259750.shtml?cref=cj" target="_blank" rel="noopener">finance.sina.com.cn</a></li>
+<li>侵华日军南京大屠杀遇难同胞纪念馆参观指南（闭馆至 12月13日）：<a href="https://www.19371213.com.cn/guide/how/" target="_blank" rel="noopener">19371213.com.cn</a></li>
+<li>江苏经济报 · 展会预告（11月27–30日珠宝首饰展提前注册）：<a href="https://finance.jschina.com.cn/js/202610/t20261031_s6ae598e9e4b09a8e2435191c.shtml" target="_blank" rel="noopener">finance.jschina.com.cn</a></li>
+<li>去哪儿 · 南京欢乐谷（惊奇潮玩节至 11月29日）：<a href="https://sight.qunar.com/3210322347" target="_blank" rel="noopener">sight.qunar.com</a></li>
+<li>腾讯新闻 · 清凉山银杏谷免费赏秋：<a href="https://news.qq.com/rain/a/20251118A06G6S00" target="_blank" rel="noopener">news.qq.com</a></li>
+</ul>
+<p class="foot-note">数据整理于 2026年11月26日。票价与余票请以大麦 / 迈特票 / bilibili 会员购等购票平台为准，本页除免费项和珠宝展 5 元手工票外未标注价格；天气为 11月26日查到的预报，不同来源略有差异，出行前请再确认；演出时间与场馆如有调整，以主办方最新公告为准；标「待确认」处为来源未写清，参加前请到官方渠道再核对一次。上一期（11月14–15日）的秋假免票已全部结束，本期已移除。</p>
+</footer>
+</div>
+<script>
+(function(){
+var chips=document.querySelectorAll('.chip');
+var cards=document.querySelectorAll('.card');
+var cats=document.querySelectorAll('.cat');
+var days=document.querySelectorAll('.day,.extra');
+var empty=document.getElementById('empty');
+chips.forEach(function(chip){
+chip.addEventListener('click',function(){
+chips.forEach(function(c){c.setAttribute('aria-pressed','false')});
+chip.setAttribute('aria-pressed','true');
+var f=chip.getAttribute('data-filter');
+var anyVisible=false;
+cards.forEach(function(card){
+var show=(f==='all'||card.getAttribute('data-type')===f);
+card.classList.toggle('hidden',!show);
+if(show)anyVisible=true;
+});
+cats.forEach(function(cat){
+var has=cat.querySelector('.card:not(.hidden)');
+cat.classList.toggle('hidden',!has);
+});
+days.forEach(function(d){
+var has=d.querySelector('.card:not(.hidden)');
+d.classList.toggle('hidden',!has);
+});
+empty.classList.toggle('hidden',anyVisible);
+window.scrollTo({top:document.querySelector('.filters').offsetTop-8,behavior:'smooth'});
+});
+});
+})();
+</script>
+</body>
+</html>
